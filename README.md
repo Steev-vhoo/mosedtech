@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOS Careers (prototype)
 
-## Getting Started
+AI career tools for MOS Edtech: CV review, a CV builder tailored to a job ad, and text mock interviews.
+Built with Next.js 16, Tailwind CSS 4 and the Claude API.
 
-First, run the development server:
+## Run it
 
 ```bash
+npm install
+cp .env.example .env.local   # add ANTHROPIC_API_KEY to use real AI
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. Without an API key every AI feature returns sample responses, so the whole flow can be demoed for free.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What's in the prototype
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Screen | Path | Notes |
+|---|---|---|
+| Home | `/` | Links to the three tools, MOS Learn/Business waitlist via WhatsApp |
+| CV Review | `/cv-review` | Upload PDF/.docx + optional job ad → score, hiring-software check, missing keywords, rewritten bullets |
+| CV Builder | `/cv-builder` | Profile + job ad → tailored CV and cover letter, 3 templates, Save as PDF (print) / Word (.doc) |
+| Mock Interview | `/interview` | Question bank (`src/lib/questionBank.ts`) + job-specific questions, AI follow-ups, scored report |
+| Dashboard | `/dashboard` | Saved CVs and interview reports, delete my data |
 
-## Learn More
+AI calls live in `src/app/api/*/route.ts` and `src/lib/ai.ts`. They use structured JSON output and
+server-side refusal fallbacks. Candidate text is wrapped in tags and treated as data.
 
-To learn more about Next.js, take a look at the following resources:
+## Prototype limits (next steps for Phase 1)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All tools are free for now. Each visitor is limited to 60 AI requests an hour (`AI_REQUESTS_PER_HOUR`, in-memory in `src/lib/rateLimit.ts`); move the limit to a shared store before running more than one server.
+- CVs and reports are stored in the browser (`localStorage`). Move to Supabase with logins.
+- Paid plans (Paystack MoMo + card) come later.
+- Word export is HTML saved as `.doc`; switch to a real `.docx` generator if needed.
