@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import type { CSSProperties } from "react";
+import { ScoreRing } from "@/components/Motion";
 import { CloseIcon, FileCheckIcon, UploadIcon } from "@/components/Icons";
 import { ErrorBox, PageTitle, Pill, Spinner, btnPrimary, btnSecondary, card, field } from "@/components/ui";
 import { stash } from "@/lib/store";
@@ -43,7 +45,7 @@ export default function CVReviewPage() {
   if (review) return <Results review={review} onBack={() => setReview(null)} />;
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto w-full">
+    <div className="stagger flex flex-col gap-6 max-w-5xl mx-auto w-full">
       <PageTitle title="CV Review" />
       <p className="hidden md:block text-muted -mt-4">Upload your CV and the job ad. In under a minute you&apos;ll see your score and exactly what to fix.</p>
 
@@ -133,18 +135,8 @@ function Results({ review, onBack }: { review: CVReview; onBack: () => void }) {
 
       <div className="grid lg:grid-cols-2 gap-5 lg:gap-10 items-start">
         <div className="flex flex-col gap-5">
-          <section className="bg-ink text-white rounded-3xl p-5 flex items-center gap-5">
-            <div
-              className="size-24 shrink-0 rounded-full flex items-center justify-center"
-              style={{ background: `conic-gradient(#F7A21B 0 ${review.score}%, #3A3A3A ${review.score}% 100%)` }}
-              role="img"
-              aria-label={`Score ${review.score} out of 100`}
-            >
-              <div className="size-[76px] rounded-full bg-ink flex flex-col items-center justify-center">
-                <span className="text-[26px] font-bold leading-none">{review.score}</span>
-                <span className="text-xs text-neutral-300">/ 100</span>
-              </div>
-            </div>
+          <section className="animate-page bg-ink text-white rounded-3xl p-5 flex items-center gap-5">
+            <ScoreRing score={review.score} />
             <div className="flex flex-col gap-1">
               <span className="font-semibold">{review.verdict}</span>
               <span className="text-sm text-neutral-300">
@@ -154,15 +146,15 @@ function Results({ review, onBack }: { review: CVReview; onBack: () => void }) {
             </div>
           </section>
 
-          <section className="grid grid-cols-2 gap-2.5">
-            <div className={`${card} !p-3 flex flex-col gap-1`}>
+          <section className="stagger grid grid-cols-2 gap-2.5">
+            <div style={{ "--i": 3 } as CSSProperties} className={`${card} lift !p-3 flex flex-col gap-1`}>
               <span className="text-xs text-muted">Readable by hiring software</span>
               <span className={`font-semibold ${ats[review.atsReadable][1]}`}>{ats[review.atsReadable][0]}</span>
             </div>
             {review.checks
               .filter((c) => !/hiring software|ats/i.test(c.label))
-              .map((c) => (
-                <div key={c.label} className={`${card} !p-3 flex flex-col gap-1`}>
+              .map((c, i) => (
+                <div key={c.label} style={{ "--i": i + 4 } as CSSProperties} className={`${card} lift !p-3 flex flex-col gap-1`}>
                   <span className="text-xs text-muted">{c.label}</span>
                   <span className={`font-semibold capitalize ${tone[c.status]}`}>{c.status}</span>
                   <span className="text-xs text-muted">{c.note}</span>
@@ -186,8 +178,12 @@ function Results({ review, onBack }: { review: CVReview; onBack: () => void }) {
               <h2 className="font-semibold">Missing keywords</h2>
               <p className="text-xs text-muted">Add only the ones that are true for you.</p>
               <div className="flex flex-wrap gap-1.5">
-                {review.missingKeywords.map((k) => (
-                  <span key={k} className="text-xs px-2.5 py-1.5 rounded-full bg-peach text-brand-dark font-medium">
+                {review.missingKeywords.map((k, i) => (
+                  <span
+                    key={k}
+                    style={{ "--i": i + 2 } as CSSProperties}
+                    className="animate-pop text-xs px-2.5 py-1.5 rounded-full bg-peach text-brand-dark font-medium"
+                  >
                     {k}
                   </span>
                 ))}
@@ -197,8 +193,8 @@ function Results({ review, onBack }: { review: CVReview; onBack: () => void }) {
 
           <section className="flex flex-col gap-2">
             <h2 className="font-semibold">Stronger bullet points</h2>
-            {review.bulletRewrites.map((b) => (
-              <div key={b.before} className="border border-line rounded-2xl overflow-hidden text-sm">
+            {review.bulletRewrites.map((b, i) => (
+              <div key={b.before} style={{ "--i": i + 6 } as CSSProperties} className="stagger-item border border-line rounded-2xl overflow-hidden text-sm">
                 <div className="p-3 bg-neutral-100 flex flex-col gap-1">
                   <span className="text-[11px] font-semibold text-muted">BEFORE</span>
                   <span>{b.before}</span>

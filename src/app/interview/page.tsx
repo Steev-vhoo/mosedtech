@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { SendIcon } from "@/components/Icons";
+import { TypingDots } from "@/components/Motion";
 import { InterviewReportView } from "@/components/InterviewReportView";
 import { ErrorBox, PageTitle, Pill, Spinner, btnPrimary, btnSecondary, field, postJSON } from "@/components/ui";
 import { newId, unstash, update } from "@/lib/store";
@@ -183,24 +184,28 @@ export default function InterviewPage() {
             <span className="text-muted capitalize">{plan.questions[current].category}</span>
           </div>
           <div className="h-1.5 rounded-full bg-line overflow-hidden">
-            <div className="h-full bg-brand-deep transition-all" style={{ width: `${progress}%` }} />
+            <div className="h-full bg-brand-deep transition-all duration-700 ease-out" style={{ width: `${progress}%` }} />
           </div>
         </div>
 
         <div className="flex-1 flex flex-col gap-3 bg-neutral-50 rounded-2xl p-3" aria-live="polite">
           {messages.map((m, i) =>
             m.from === "ai" ? (
-              <div key={i} className="flex gap-2 items-end">
+              <div key={i} className="msg-ai flex gap-2 items-end">
                 <Image src="/mos-logo.png" alt="" width={32} height={32} className="rounded-full bg-white border border-line shrink-0" />
                 <div className="bg-white border border-line rounded-2xl rounded-bl-sm p-3 text-sm leading-relaxed max-w-[80%]">{m.text}</div>
               </div>
             ) : (
-              <div key={i} className="self-end bg-ink text-white rounded-2xl rounded-br-sm p-3 text-sm leading-relaxed max-w-[80%] whitespace-pre-line">
+              <div key={i} className="msg-me self-end bg-ink text-white rounded-2xl rounded-br-sm p-3 text-sm leading-relaxed max-w-[80%] whitespace-pre-line">
                 {m.text}
               </div>
             ),
           )}
-          {busy === "typing" && <div className="pl-10 text-xs text-muted">Interviewer is thinking…</div>}
+          {busy === "typing" && (
+            <div className="msg-ai pl-10 text-xs text-muted">
+              <TypingDots label="Interviewer is thinking…" />
+            </div>
+          )}
           <div ref={bottom} />
         </div>
 
@@ -252,7 +257,7 @@ export default function InterviewPage() {
   if (busy) return <Spinner label={busy} />;
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl mx-auto w-full">
+    <div className="stagger flex flex-col gap-6 max-w-5xl mx-auto w-full">
       <PageTitle title="Mock Interview" />
       <p className="hidden md:block text-muted -mt-4">
         Practise with an AI interviewer that asks real questions for your role, follows up like a panel, and scores every answer.

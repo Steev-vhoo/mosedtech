@@ -24,7 +24,7 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="stagger flex flex-col gap-6">
       <section>
         <h1 className="text-2xl md:text-3xl font-bold">My dashboard</h1>
         <p className="text-sm text-muted">Keep going — every practice gets you closer.</p>
@@ -46,7 +46,11 @@ export default function DashboardPage() {
           { href: "/cv-builder", label: "Build CV", Icon: PenIcon },
           { href: "/interview", label: "Interview", Icon: ChatIcon },
         ].map(({ href, label, Icon }) => (
-          <Link key={href} href={href} className={`${card} !p-3 flex flex-col items-center gap-1.5 text-xs font-semibold text-center hover:border-brand-deep`}>
+          <Link
+            key={href}
+            href={href}
+            className={`${card} lift !p-3 flex flex-col items-center gap-1.5 text-xs font-semibold text-center hover:border-brand-deep`}
+          >
             <span className="text-brand-text">
               <Icon />
             </span>

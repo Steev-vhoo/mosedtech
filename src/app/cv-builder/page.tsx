@@ -141,7 +141,7 @@ export default function CVBuilderPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="stagger flex flex-col gap-6">
       <PageTitle title="CV Builder" />
       <p className="hidden md:block text-muted -mt-4">Fill in your details once, paste a job ad, and get a CV and cover letter written for that role.</p>
 
@@ -208,7 +208,7 @@ export default function CVBuilderPage() {
                   type="button"
                   aria-pressed={template === t.id}
                   onClick={() => setTemplate(t.id)}
-                  className={`rounded-xl p-2.5 flex flex-col gap-1.5 text-left bg-white ${template === t.id ? "border-[3px] border-brand-deep" : "border border-line"}`}
+                  className={`press lift rounded-xl p-2.5 flex flex-col gap-1.5 text-left bg-white ${template === t.id ? "border-[3px] border-brand-deep" : "border border-line"}`}
                 >
                   <TemplateThumb id={t.id} />
                   <span className="text-xs font-semibold">{t.label}</span>

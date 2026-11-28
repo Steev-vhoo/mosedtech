@@ -1,12 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ChevronLeft } from "./Icons";
+import { TypingDots } from "./Motion";
 
 export const btnPrimary =
-  "inline-flex items-center justify-center gap-2 bg-brand text-ink font-bold rounded-2xl min-h-13 px-5 hover:bg-brand-light disabled:opacity-50 disabled:cursor-not-allowed";
+  "press inline-flex items-center justify-center gap-2 bg-brand text-ink font-bold rounded-2xl min-h-13 px-5 hover:bg-brand-light disabled:opacity-50 disabled:cursor-not-allowed";
 export const btnSecondary =
-  "inline-flex items-center justify-center gap-2 border border-ink text-ink font-semibold rounded-xl min-h-12 px-4 text-sm hover:bg-peach";
-export const btnDark = "inline-flex items-center justify-center gap-2 bg-ink text-white font-semibold rounded-xl min-h-11 px-4 text-sm hover:bg-black";
+  "press inline-flex items-center justify-center gap-2 border border-ink text-ink font-semibold rounded-xl min-h-12 px-4 text-sm hover:bg-peach";
+export const btnDark = "press inline-flex items-center justify-center gap-2 bg-ink text-white font-semibold rounded-xl min-h-11 px-4 text-sm hover:bg-black";
 export const field =
   "w-full font-[inherit] text-base border border-field rounded-xl px-3 py-2.5 focus:outline-2 focus:outline-brand-deep focus:border-transparent";
 export const card = "border border-line rounded-2xl p-4";
@@ -25,9 +27,14 @@ export function PageTitle({ title, back = "/", right }: { title: string; back?: 
 
 export function Spinner({ label }: { label: string }) {
   return (
-    <div role="status" className="flex flex-col items-center gap-3 py-16 text-center">
-      <span className="size-10 rounded-full border-4 border-peach border-t-brand-deep animate-spin" aria-hidden />
-      <span className="font-medium">{label}</span>
+    <div className="flex flex-col items-center gap-5 py-16 text-center">
+      <div className="relative size-24 flex items-center justify-center" aria-hidden>
+        <span className="absolute inset-0 rounded-full border-4 border-peach border-t-brand-deep border-r-brand animate-spin" />
+        <Image src="/mos-logo.png" alt="" width={56} height={56} className="animate-pulse-soft" />
+      </div>
+      <span className="font-medium">
+        <TypingDots label={label} />
+      </span>
     </div>
   );
 }
@@ -46,14 +53,26 @@ export function Pill({ children, active, onClick }: { children: ReactNode; activ
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-11 px-4 rounded-full text-sm ${active ? "bg-ink text-white font-semibold border-2 border-ink" : "border border-field bg-white"}`}
+      className={`press transition-colors duration-200 min-h-11 px-4 rounded-full text-sm ${active ? "bg-ink text-white font-semibold border-2 border-ink" : "border border-field bg-white"}`}
     >
       {children}
     </button>
   );
 }
 
-export function ScoreBar({ label, score, max = 10, highlight }: { label: string; score: number; max?: number; highlight?: boolean }) {
+export function ScoreBar({
+  label,
+  score,
+  max = 10,
+  highlight,
+  order = 0,
+}: {
+  label: string;
+  score: number;
+  max?: number;
+  highlight?: boolean;
+  order?: number;
+}) {
   return (
     <div className="flex flex-col gap-1">
       <div className="flex justify-between text-sm">
@@ -63,7 +82,10 @@ export function ScoreBar({ label, score, max = 10, highlight }: { label: string;
         </span>
       </div>
       <div className="h-2 rounded-full bg-line">
-        <div className={`h-full rounded-full ${highlight ? "bg-brand-deep" : "bg-ink"}`} style={{ width: `${(score / max) * 100}%` }} />
+        <div
+          className={`animate-grow-x h-full rounded-full ${highlight ? "bg-brand-deep" : "bg-ink"}`}
+          style={{ width: `${(score / max) * 100}%`, "--i": order } as React.CSSProperties}
+        />
       </div>
     </div>
   );
